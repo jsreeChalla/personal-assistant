@@ -62,4 +62,9 @@ Declaration: by oversight, one Claude chat thread that read the kit ran on Opus,
 changed the model. That thread did not write any code.
 
 ## 9. With another day
-OPEN.
+- Define stricter rules and handle more edge cases.
+- Go through the codebase thoroughly; I did not have enough time to review the code.
+- Improve how people and their personas are represented.
+- Set clearer rules for the organisational hierarchy.
+
+
