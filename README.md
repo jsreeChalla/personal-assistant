@@ -21,7 +21,8 @@ All of it is in [memory.py](memory.py).
 
 - Most Slack and email messages are set aside unsorted, because topic and noise rules are not
   settled. Deadlines, casual invites in direct messages and ticket mentions are the exceptions.
-- Pasted text is not stored; choosing items from it is not built.
+- Pasted text is summarised into numbered items; only chosen ones are stored. The summary is shown
+  when you ask about the pasted text. Spotting a paste relies on the model.
 - RSVPs, reminders and new people from app events are not stored (a person's job title is read).
 - Several design points are still marked `OPEN` in [MEMORY.md](MEMORY.md) and in the code.
 - Memory is held in process memory and starts empty on each run.
@@ -48,6 +49,10 @@ Results are in `runs/try1/summary.md`. `--judge offline` is a rough keyword judg
 token budgets, run `python3 -m harness.proxy` and add `--proxy` (see the top of
 [harness/proxy.py](harness/proxy.py)).
 
+Chat page for demos : with `server.py` running, start
+`python3 chat_ui.py` and open http://localhost:8080. Choose **Tell**, **Ask** or **Do**; **Do** also
+needs the mock world (the command is at the top of [chat_ui.py](chat_ui.py)).
+
 Check a submission:
 
 ```bash
@@ -61,6 +66,7 @@ python3 scripts/check_submission.py . --live http://localhost:8000
 |---|---|
 | `memory.py` | The memory system and agent |
 | `server.py` | HTTP wrapper around `memory.py` |
+| `chat_ui.py` | Chat page for the live demo |
 | `data/dev/persona_a/` | Practice persona: message stream, questions, actions, world state |
 | `world/` | Mock world (MCP and HTTP), from the kit |
 | `harness/` | Evaluation harness, judge and LLM gateway, from the kit |
